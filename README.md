@@ -55,6 +55,5 @@ Projeto frontend Vite, com autenticação e banco inteiramente no Supabase. Não
 - Faça testes com usuários diferentes antes de inserir dados reais. Configure recuperação de senha, backups e políticas de acesso adequadas ao seu cenário.
 
 ## Login e Senha
--gustavo@gmail.com
--123456789
+-gustavo@gmail.com - 123456789
 
