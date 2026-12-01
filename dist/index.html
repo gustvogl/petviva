@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#153c35" />
+  <meta name="description" content="PetViva — gestão veterinária simples e inteligente." />
+  <title>PetViva | Pet Shop & Bem-estar</title>
+  <script type="module" crossorigin src="/assets/index-BcAIJKti.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Dt93FDwG.css">
+</head>
+<body>
+  <div id="app">
+    <section class="auth-screen" id="auth-screen">
+      <div class="auth-card">
+        <div class="brand-mark">🐾</div>
+        <p class="eyebrow">PET SHOP • BEM-ESTAR ANIMAL</p>
+        <h1>PetViva</h1>
+        <p class="muted">Cuidar, amar e celebrar seu melhor amigo.</p>
+        <form id="login-form" class="stack">
+          <label>E-mail<input name="email" type="email" placeholder="voce@email.com" required autocomplete="username"></label>
+          <label>Senha<input name="password" type="password" placeholder="Sua senha" required autocomplete="current-password"></label>
+          <button class="btn primary full" type="submit">Entrar no sistema</button>
+          <p class="form-message" id="auth-message" role="alert"></p>
+        </form>
+        <small class="auth-note">Acesso disponível para usuários cadastrados no Supabase Auth.</small>
+      </div>
+    </section>
+
+    <div class="layout hidden" id="app-layout">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark small">🐾</span><span><b>PetViva</b><small>Pet shop & cuidado</small></span></a>
+        <div class="nav-label">MENU PRINCIPAL</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
+          <button class="nav-item" data-page="tutores"><span>♙</span> Tutores</button>
+          <button class="nav-item" data-page="pets"><span>♡</span> Pets</button>
+          <button class="nav-item" data-page="agendamentos"><span>▣</span> Agendamentos</button>
+          <button class="nav-item admin-only hidden" data-page="usuarios"><span>⚙</span> Usuários</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-avatar" id="user-avatar">P</div>
+          <div class="user-info"><b id="user-name">Usuário</b><small id="user-role">Atendente</small></div>
+          <button id="logout-button" class="icon-button" title="Sair">↗</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div><p class="eyebrow">ESPAÇO DE TRABALHO</p><h2 id="page-heading">Visão geral</h2></div>
+          <div class="topbar-right"><span class="date-chip" id="today-label"></span><span class="online-dot">● Sistema conectado</span></div>
+        </header>
+
+        <section class="page" id="page-dashboard">
+          <div class="welcome-banner">
+            <div><p class="eyebrow light">PETVIVA • AMOR EM CADA DETALHE</p><h1>Pets mais felizes, vidas ainda melhores!</h1><p>Cuide dos tutores, pets e atendimentos em um só lugar.</p></div>
+            <div class="banner-paw">🐾</div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon mint">♙</div><span>Tutores ativos</span><strong id="stat-tutores">—</strong><small>Cadastros ativos</small></article>
+            <article class="stat-card"><div class="stat-icon peach">♡</div><span>Pets ativos</span><strong id="stat-pets">—</strong><small>Animais cadastrados</small></article>
+            <article class="stat-card"><div class="stat-icon blue">▣</div><span>Consultas hoje</span><strong id="stat-today">—</strong><small>Não canceladas</small></article>
+          </div>
+          <section class="content-card"><div class="section-heading"><div><h3>Próximos atendimentos</h3><p>Agenda dos próximos dias</p></div><button class="btn secondary" data-go="agendamentos">Abrir agenda →</button></div><div id="dashboard-agenda" class="table-holder"></div></section>
+        </section>
+
+        <section class="page hidden" id="page-tutores">
+          <div class="toolbar"><input id="tutor-search" class="search" placeholder="⌕  Buscar tutor por nome, telefone ou e-mail"><button class="btn primary" id="new-tutor">＋ Novo tutor</button></div>
+          <section class="content-card"><div id="tutores-table" class="table-holder"></div></section>
+        </section>
+        <section class="page hidden" id="page-pets">
+          <div class="toolbar"><input id="pet-search" class="search" placeholder="⌕  Buscar pet por nome, espécie ou raça"><button class="btn primary" id="new-pet">＋ Novo pet</button></div>
+          <section class="content-card"><div id="pets-table" class="table-holder"></div></section>
+        </section>
+        <section class="page hidden" id="page-agendamentos">
+          <div class="toolbar filters"><input id="agenda-date" type="date"><select id="agenda-status"><option value="">Todos os status</option><option value="AGENDADO">Agendado</option><option value="CONFIRMADO">Confirmado</option><option value="CONCLUIDO">Concluído</option><option value="CANCELADO">Cancelado</option></select><button class="btn primary" id="new-agenda">＋ Novo agendamento</button></div>
+          <section class="content-card"><div id="agendamentos-table" class="table-holder"></div></section>
+        </section>
+        <section class="page hidden" id="page-usuarios">
+          <section class="content-card"><div class="section-heading"><div><h3>Usuários cadastrados</h3><p>Gerencie os perfis que têm acesso ao sistema pelo painel de autenticação do Supabase.</p></div></div><div id="usuarios-table" class="table-holder"></div></section>
+        </section>
+      </main>
+    </div>
+    <dialog id="record-dialog">
+      <form id="record-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">PETVIVA • CADASTRO</p><h2 id="dialog-title">Novo registro</h2></div><button type="button" class="close-button" id="dialog-close">×</button></div>
+        <div id="dialog-fields" class="form-grid"></div>
+        <p class="form-message" id="dialog-error" role="alert"></p>
+        <div class="dialog-actions"><button type="button" class="btn secondary" id="dialog-cancel">Cancelar</button><button type="submit" class="btn primary">Salvar registro</button></div>
+      </form>
+    </dialog>
+    <div class="toast hidden" id="toast"></div>
+  </div>
+</body>
+</html>

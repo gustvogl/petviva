@@ -1,0 +1,6 @@
+const cfg=window.PETVIVA_CONFIG||{};const client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);const $=id=>document.getElementById(id);let currentView="";
+$("loginBtn").onclick=async()=>{const {data,error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("message").textContent=error.message;return}await showApp(data.session)};
+async function showApp(session){$("login").hidden=true;$("dashboard").hidden=false;loadView("tutores")}
+async function loadView(view){currentView=view;$("viewTitle").textContent=view[0].toUpperCase()+view.slice(1);const {data,error}=await client.from(view).select("*").order("id",{ascending:false}).limit(100);if(error){$("view").textContent=error.message;return}$("view").innerHTML=(data||[]).map(x=>`<pre>${JSON.stringify(x,null,2)}</pre>`).join("")||"Nenhum registro cadastrado.";}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>loadView(b.dataset.view));$("logoutBtn").onclick=async()=>{await client.auth.signOut();location.reload()};
+(async()=>{if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||cfg.SUPABASE_URL.includes("SEU-PROJECT")){$("message").textContent="Configure config.js antes de usar.";return}const {data}=await client.auth.getSession();if(data.session)showApp(data.session)})();
