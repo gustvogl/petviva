@@ -1,0 +1,50 @@
+erDiagram
+    AUTH_USERS ||--|| PROFILES : "possui perfil"
+    TUTORES ||--o{ PETS : "é responsável por"
+    TUTORES ||--o{ AGENDAMENTOS : "agenda"
+    PETS ||--o{ AGENDAMENTOS : "recebe atendimento"
+    AUTH_USERS o|--o{ AGENDAMENTOS : "registra"
+
+    AUTH_USERS {
+        uuid id PK
+    }
+    PROFILES {
+        uuid id PK, FK
+        text nome
+        text email
+        user_role perfil
+        boolean ativo
+        timestamptz created_at
+    }
+    TUTORES {
+        bigint id PK
+        varchar nome
+        varchar telefone
+        varchar email
+        varchar documento UK
+        varchar endereco
+        boolean ativo
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    PETS {
+        bigint id PK
+        bigint id_tutor FK
+        varchar nome
+        varchar especie
+        varchar raca
+        pet_sex sexo
+        date data_nascimento
+        text observacoes
+        boolean ativo
+    }
+    AGENDAMENTOS {
+        bigint id PK
+        bigint id_pet FK
+        bigint id_tutor FK
+        uuid criado_por FK
+        timestamptz data_hora
+        varchar motivo
+        appointment_status status
+        text observacoes
+    }

@@ -1,0 +1,10 @@
+PETVIVA — DOCUMENTOS ATUALIZADOS
+
+1. 01_documentacao_software_petviva.pdf
+   Documentação de visão geral, escopo, arquitetura, regras de negócio, segurança e implantação.
+2. 02_diagrama_entidade_relacionamento.mmd
+   Diagrama ER em Mermaid. Pode ser visualizado em https://mermaid.live e exportado para SVG/PNG.
+3. 03_script_criacao_supabase.sql
+   Script de criação das tabelas, relacionamentos, índices, triggers, funções, RLS e permissões.
+
+ATENÇÃO: execute o SQL no projeto Supabase correto. Depois crie o primeiro usuário em Authentication > Users e promova-o a ADMIN conforme o comentário no final do SQL.
