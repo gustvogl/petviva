@@ -53,3 +53,8 @@ Projeto frontend Vite, com autenticação e banco inteiramente no Supabase. Não
 - O acesso às tabelas é limitado a usuários autenticados cujo perfil esteja ativo.
 - O primeiro administrador é promovido manualmente pelo SQL Editor. Não permita que usuários comuns alterem seu próprio perfil/permissão.
 - Faça testes com usuários diferentes antes de inserir dados reais. Configure recuperação de senha, backups e políticas de acesso adequadas ao seu cenário.
+
+## Login e Senha
+-gustavo@gmail.com
+-123456789
+
